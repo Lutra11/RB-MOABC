@@ -1,0 +1,6 @@
+﻿Study,Risk representation,Delay mapping,Rolling horizon,Scenario type,Budget allocation,System
+Chen et al. (2020),Risk as objective,No,Yes,Deterministic,No,Parallel reservoirs
+Huang et al. (2021),CVaR of upstream loss,No,Yes,Ensemble forecast,No,Single reservoir
+Lue et al. (2022),Multi-timescale risk,No,Yes,Probabilistic,Static,Complex system
+Ben et al. (2026),Recursive remaining-storage decomposition,Structural decomposition,Yes,Deterministic,No,Cascade
+This study,Dynamic CVaR budget with Muskingum reverse mapping,Yes,Yes,GPM perturbations,Dynamic,Five-reservoir cascade

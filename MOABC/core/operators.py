@@ -13,6 +13,34 @@ EAMS-ABC 原版 (离散): swap/insert/machine_change/gap_insert
 """
 import numpy as np
 
+# ---------------------------------------------------------------------------
+# Temporal-transfer operator tuning (Risk-R2 sensitivity campaign).
+# Defaults reproduce the submitted implementation bit-for-bit.  The setters
+# are the ONLY sanctioned injection point; tests assert defaults are inert.
+# ---------------------------------------------------------------------------
+_OP3_U_LO = 0.03
+_OP3_U_HI = 0.12
+_OP3_LEAD_MAX = 4
+
+
+def set_op3_tuning(u_lo: float, u_hi: float, lead_max: int) -> tuple:
+    """Configure the temporal-transfer operator and return previous values.
+
+    Validation: 0 < u_lo <= u_hi < 1 and lead_max >= 1.  Passing the current
+    values is a no-op, so a campaign shard that resets globals before each
+    run cannot corrupt a concurrent default run.
+    """
+    global _OP3_U_LO, _OP3_U_HI, _OP3_LEAD_MAX
+    previous = (_OP3_U_LO, _OP3_U_HI, _OP3_LEAD_MAX)
+    if not (0 < u_lo <= u_hi < 1):
+        raise ValueError('Invalid temporal-transfer band (u_lo, u_hi)')
+    if int(lead_max) < 1:
+        raise ValueError('lead_max must be >= 1')
+    _OP3_U_LO = float(u_lo)
+    _OP3_U_HI = float(u_hi)
+    _OP3_LEAD_MAX = int(lead_max)
+    return previous
+
 
 def move(
     problem,
@@ -73,9 +101,10 @@ def move(
             i, t = divmod(flat, T)
             R_new = R.copy()
             span = problem.bounds[i, t, 1] - problem.bounds[i, t, 0]
-            delta = float(rng.uniform(0.03, 0.12) * span)
+            delta = float(rng.uniform(_OP3_U_LO, _OP3_U_HI) * span)
+            lead_cap = min(_OP3_LEAD_MAX, t)
             if t > 0:
-                lead = max(0, t - int(rng.integers(1, min(4, t) + 1)))
+                lead = max(0, t - int(rng.integers(1, lead_cap + 1)))
                 transferable = min(
                     delta,
                     R_new[i, t] - problem.bounds[i, t, 0],

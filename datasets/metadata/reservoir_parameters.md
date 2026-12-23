@@ -35,7 +35,7 @@ Gezhouba is a run-of-river station without flood-control storage and is generall
 | Regulation type | Seasonal regulation | — |
 | Installed capacity | 10200 MW (12 × 850 MW) | — |
 | Rated discharge | 8080 m³/s | *Advances in Water Science* 2023 |
-| **Maximum discharge (design check)** | ~47000 m³/s | 5 crest + 6 mid + 3 tunnel outlets |
+| **Maximum discharge (design check)** | 39400 m³/s | Guo et al. (2025), *People's Changjiang* |
 | Catchment area | 40.61 × 10⁴ km² | — |
 | Mean annual flow | 3830 m³/s | — |
 | Mean annual runoff | 1207 × 10⁸ m³ | — |
@@ -172,7 +172,7 @@ Gezhouba is a run-of-river station without flood-control storage and is generall
 
 | Reservoir | Flood-limit level (m) | Normal pool level (m) | Flood-control storage (×10⁸ m³) | Max discharge (m³/s) | Installed capacity (MW) | Commissioning year |
 |---|---|---|---|---|---|---|
-| Wudongde | 952 | 975 | 24.4 | ~47000 | 10200 | 2020 |
+| Wudongde | 952 | 975 | 24.4 | 39400 | 10200 | 2020 |
 | Baihetan | 785 | 825 | 75.0 | ~43000 | 16000 | 2021 |
 | Xiluodu | 560 | 600 | 46.5 | 49923 | 13860 | 2013 |
 | Xiangjiaba | 370 | 380 | 9.03 | 48660 | 6400 | 2012 |

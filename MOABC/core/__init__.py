@@ -5,7 +5,7 @@ from .solver import Config, RunContext, solve, run
 from .problem import ReservoirSchedulingProblem
 from .operators import move, reconstruct, crossover
 from .initialization import initialize
-from .rolling import select_compromise, rolling_horizon
+from .rolling import select_compromise, run_rolling_horizon
 from .metrics import nondominated, hypervolume_3d, igd, common_reference_indicators
 
 __all__ = [
@@ -14,6 +14,6 @@ __all__ = [
     'ReservoirSchedulingProblem',
     'move', 'reconstruct', 'crossover',
     'initialize',
-    'select_compromise', 'rolling_horizon',
+    'select_compromise', 'run_rolling_horizon',
     'nondominated', 'hypervolume_3d', 'igd', 'common_reference_indicators',
 ]

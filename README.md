@@ -276,6 +276,16 @@ RB-MOABC/
 │       ├── test_risk_r2_io.py
 │       ├── test_risk_r2_summary.py
 │       └── test_run_publication_risk_r2.py
+├── experiments/                   # Campaign runners and analysis scripts
+│   ├── run_publication_risk_r2.py #   R2 runner: mechanisms, ablation, algorithms, sensitivity stages
+│   ├── run_publication_v11.py     #   Legacy v11 runner
+│   ├── run_publication_experiments.py # GPM-based event construction and baseline scheduling
+│   ├── preflight_risk_activation.py #   Risk-activation preflight checks
+│   ├── inflow_sensitivity_campaign.py # Wudongde inflow-perturbation campaign (Section 4.7)
+│   ├── inflow_sensitivity_analysis.py # Section 4.7 aggregate analysis
+│   ├── upstream_error_propagation.py # Upstream error propagation (Table S8)
+│   ├── build_sensitivity_excel.py #   Operator-sensitivity workbook builder
+│   └── overnight_sensitivity_r2.py #   Sharded overnight orchestrator (RAM guard)
 ├── .github/
 │   └── workflows/
 │       └── tests.yml              # CI: automated tests on push and PR
@@ -350,25 +360,33 @@ python -m MOABC.data.gpm_pipeline --build-events
 
 ```bash
 # Mechanism experiments (8 events x 4 strategies)
-python -m MOABC.experiments.risk_r2 --stage mechanisms --events P01 P02 P03 P04 P05 P06 P07 P08
+python experiments/run_publication_risk_r2.py --stage mechanisms --event-ids P01,P02,P03,P04,P05,P06,P07,P08 --output data/publication_risk_r2
 
 # Algorithm experiments (8 events x 6 algorithms)
-python -m MOABC.experiments.risk_r2 --stage algorithms --events P01 P02 P03 P04 P05 P06 P07 P08
+python experiments/run_publication_risk_r2.py --stage algorithms --event-ids P01,P02,P03,P04,P05,P06,P07,P08 --output data/publication_risk_r2
 
 # Ablation experiments (8 events x 5 variants)
-python -m MOABC.experiments.risk_r2 --stage ablation --events P01 P02 P03 P04 P05 P06 P07 P08
+python experiments/run_publication_risk_r2.py --stage ablation --event-ids P01,P02,P03,P04,P05,P06,P07,P08 --output data/publication_risk_r2
+
+# Operator-parameter sensitivity (14 levels x 3 events x 5 seeds, supplementary data SP-10)
+python experiments/run_publication_risk_r2.py --stage sensitivity --profile screening --event-ids P01,P02,P03 --output data/sensitivity_r2
+python experiments/build_sensitivity_excel.py --out data/sensitivity_r2/operator_sensitivity.xlsx
+
+# Wudongde inflow-perturbation sensitivity (Section 4.7)
+python experiments/inflow_sensitivity_campaign.py
+python experiments/inflow_sensitivity_analysis.py
 ```
 
 ### 5. Merge and summarize
 
 ```bash
-python -m MOABC.experiments.artifact_store --merge --input data/ --output data/summary
+python experiments/run_publication_risk_r2.py --stage summarize --output data/publication_risk_r2/summary
 ```
 
 ### 6. Run tests
 
 ```bash
-cd MOABC && python -m pytest tests/ -v
+python -m pytest -q
 ```
 
 ## License

@@ -518,7 +518,7 @@ def build_default_network() -> ReservoirNetwork:
     wudongde = ReservoirParams(
         name='Wudongde',
         normal_pool=975.0, flood_limit=952.0, dead_level=945.0,
-        max_release=47000, min_release=800, max_ramp=5000,
+        max_release=39400, min_release=800, max_ramp=5000,
         turbine_capacity=10200, rated_flow=8080,
         # 简化水位-库容曲线 (水位 m, 库容 10^8 m3)
         level_storage=np.array([
